@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق نظام عقاري بلس</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="style1.css">
+</head>
+
+<body>
+    <div class="documentation-container">
+        <!-- الشريط الجانبي -->
+        <aside class="docs-sidebar">
+            <div class="docs-sidebar-header">
+                <span class="toggle-sidebar" id="toggleSidebar"><i class="fas fa-bars"></i></span>
+                <h3><i class="fas fa-book-open"></i> توثيق عقاري بلس</h3>
+                <div class="search-container">
+                    <input type="text" class="search-input" placeholder="ابحث في التوثيق..." id="searchDocs">
+                    <i class="fas fa-search"></i>
+                </div>
+            </div>
+            <nav class="docs-nav">
+                <a href="#getting-started" class="nav-link active">
+                    <i class="fas fa-rocket"></i>
+                    <span>البدء السريع</span>
+                </a>
+
+                <a href="#dashboard" class="nav-link">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>لوحة التحكم</span>
+                </a>
+
+                <a href="#properties" class="nav-link dropdown-toggle" data-bs-toggle="collapse"
+                    data-bs-target="#propertiesCollapse">
+                    <i class="fas fa-building"></i>
+                    <span>إدارة العقارات</span>
+                </a>
+                <div class="collapse" id="propertiesCollapse">
+                    <a href="#addProperty" class="nav-link">إضافة عقار جديد</a>
+                    <a href="#manageProperties" class="nav-link">إدارة العقارات</a>
+                    <a href="#propertyDetails" class="nav-link">تفاصيل العقار</a>
+                </div>
+
+                <a href="#tenants" class="nav-link dropdown-toggle" data-bs-toggle="collapse"
+                    data-bs-target="#tenantsCollapse">
+                    <i class="fas fa-users"></i>
+                    <span>إدارة المستأجرين</span>
+                </a>
+                <div class="collapse" id="tenantsCollapse">
+                    <a href="#addTenant" class="nav-link">إضافة مستأجر جديد</a>
+                    <a href="#manageTenants" class="nav-link">إدارة المستأجرين</a>
+                    <a href="#tenantContracts" class="nav-link">عقود الإيجار</a>
+                </div>
+
+
+
+                <a href="#payments" class="nav-link dropdown-toggle" data-bs-toggle="collapse"
+                    data-bs-target="#paymentsCollapse">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>إدارة المدفوعات</span>
+                </a>
+                <div class="collapse" id="paymentsCollapse">
+                    <a href="#addPayment" class="nav-link">تسجيل دفعة جديدة</a>
+                    <a href="#managePayments" class="nav-link">إدارة الدفعات</a>
+                    <a href="#paymentReports" class="nav-link">تقارير الدفعات</a>
+                </div>
+
+                <a href="#maintenance" class="nav-link">
+                    <i class="fas fa-tools"></i>
+                    <span>إدارة الصيانة</span>
+                </a>
+
+                <a href="#reports" class="nav-link dropdown-toggle" data-bs-toggle="collapse"
+                    data-bs-target="#reportsCollapse">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>التقارير</span>
+                </a>
+                <div class="collapse" id="reportsCollapse">
+                    <a href="#financialReports" class="nav-link">التقارير المالية</a>
+
+                    <a href="#exportReports" class="nav-link">تصدير التقارير</a>
+                </div>
+
+
+
+                <a href="#smartLocks" class="nav-link dropdown-toggle" data-bs-toggle="collapse"
+                    data-bs-target="#smartLocksCollapse">
+                    <i class="fas fa-fw fa-lock"></i>
+                    <span>الأقفال الذكية</span>
+                </a>
+                <div class="collapse" id="smartLocksCollapse">
+                    <a href="#addNewLock" class="nav-link"> إضافة قفل جديد</a>
+                    <a href="#smartLocksControl" class="nav-link">التحكم في الأقفال الذكية </a>
+
+                </div>
+
+
+
+
+                <a href="#notifications" class="nav-link dropdown-toggle" data-bs-toggle="collapse"
+                    data-bs-target="#notificationsCollapse">
+                    <i class="fas fa-fw fa-bell"></i>
+                    <span>الإشعارات </span>
+                </a>
+                <div class="collapse" id="notificationsCollapse">
+                    <a href="#createNotification" class="nav-link">إنشاء إشعار جديد</a>
+                    <a href="#followNotifications" class="nav-link"> متابعة الإشعارات المرسلة </a>
+                    <a href="#manageNotificationSet" class="nav-link">إدارة إعدادات الإشعارات</a>
+                </div>
+
+
+
+                <a href="#tenantChat" class="nav-link dropdown-toggle" data-bs-toggle="collapse"
+                    data-bs-target="#tenantChatCollapse">
+                    <i class="fas fa-fw fa-comment"></i>
+                    <span>المحادثة </span>
+                </a>
+                <div class="collapse" id="tenantChatCollapse">
+                    <a href="#newConversation" class="nav-link"> بدء محادثة جديدة</a>
+                    <a href="#manageConversation" class="nav-link"> إدارة المحادثات</a>
+                </div>
+
+
+
+
+
+                <a href="#settings" class="nav-link dropdown-toggle" data-bs-toggle="collapse"
+                    data-bs-target="#settingsCollapse">
+                    <i class="fas fa-cog"></i>
+                    <span>الإعدادات</span>
+                </a>
+                <div class="collapse" id="settingsCollapse">
+                    <a href="#accountSettings" class="nav-link">إعدادات الحساب</a>
+                    <a href="#paymentSettings" class="nav-link">إعدادات الدفع</a>
+                    <a href="#smartLocksSettings" class="nav-link">إعدادات الأقفال الذكية</a>
+                </div>
+
+                <a href="#faq" class="nav-link">
+                    <i class="fas fa-question-circle"></i>
+                    <span>الأسئلة الشائعة</span>
+                </a>
+
+                <a href="#troubleshooting" class="nav-link">
+                    <i class="fas fa-wrench"></i>
+                    <span>استكشاف الأخطاء</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- المحتوى الرئيسي -->
+        <main class="docs-content">
+            <header class="docs-header">
+                <h1>توثيق نظام عقاري بلس</h1>
+                <p>دليل شامل لاستخدام نظام إدارة العقارات - الإصدار 2.0</p>
+            </header>
+
+            <!-- قسم البدء السريع -->
+            <section id="getting-started" class="docs-section">
+                <h2><i class="fas fa-rocket"></i> البدء السريع</h2>
+                <p>مرحبًا بك في نظام عقاري بلس، نظام متكامل لإدارة العقارات والمستأجرين والعقود والمدفوعات. يقدم هذا
+                    الدليل شرحًا تفصيليًا لكافة ميزات النظام وكيفية استخدامها.</p>
+
+                <div class="alert alert-primary">
+                    <i class="fas fa-info-circle"></i> <strong>ملاحظة:</strong> يجب أن يكون لديك صلاحية مدير النظام
+                    للوصول إلى كافة الميزات.
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-user-shield"></i>
+                    <h4>متطلبات النظام</h4>
+                    <ul>
+                        <li>متصفح ويب حديث (Chrome, Firefox, Edge, Safari)</li>
+                        <li>اتصال بالإنترنت</li>
+                        <li>حساب مسجل في النظام</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-sign-in-alt"></i>
+                    <h4>تسجيل الدخول</h4>
+                    <ol>
+                        <li>انتقل إلى صفحة تسجيل الدخول</li>
+                        <li>أدخل اسم المستخدم وكلمة المرور</li>
+                        <li>انقر على زر "تسجيل الدخول"</li>
+                    </ol>
+                </div>
+
+                <div class="feature-card">
+                    <i class="fas fa-desktop"></i>
+                    <h4>واجهة المستخدم</h4>
+                    <div class="table-responsive">
+                        <table class="table table-striped">
+                            <thead>
+                                <tr>
+                                    <th>الجزء</th>
+                                    <th>الوصف</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>الشريط الجانبي</td>
+                                    <td>يحتوي على قوائم التنقل بين أقسام النظام</td>
+                                </tr>
+                                <tr>
+                                    <td>الشريط العلوي</td>
+                                    <td>يحتوي على إشعارات وضبط المستخدم</td>
+                                </tr>
+                                <tr>
+                                    <td>منطقة المحتوى</td>
+                                    <td>تعرض محتوى القسم المحدد</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <h3 class="video-title">كيفية تسجيل الدخول في نظام عقاري بلس</h3>
+
+                    <div class="video-container" data-video-id="6ZPhAqEMg8E">
+                        <img src="picture\Gemini_Generated_Image_7je2f27je2f27je2.png" alt="شرح تسجيل الدخول"
+                            class="video-preview">
+                        <button class="play-button">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+
+                    <p class="video-description">شاهد هذا الفيديو لتعلم كيفية تسجيل الدخول خطوة بخطوة</p>
+                </div>
+
+                <style>
+                    /* تنسيقات الفيديو */
+                    .video-card {
+                        background: white;
+                        border-radius: 8px;
+                        padding: 20px;
+                        margin: 20px 0;
+                        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                    }
+
+                    .video-title {
+                        color: var(--primary-color);
+                        margin-bottom: 15px;
+                        font-size: 1.4rem;
+                    }
+
+                    .video-container {
+                        position: relative;
+                        border-radius: 8px;
+                        overflow: hidden;
+                        cursor: pointer;
+                    }
+
+                    .video-preview {
+                        width: 50%;
+                        display: block;
+                        transition: transform 0.3s;
+                    }
+
+                    .video-container:hover .video-preview {
+                        transform: scale(1.02);
+                    }
+
+                    .play-button {
+                        position: absolute;
+                        top: 50%;
+                        left: 75%;
+                        transform: translate(-50%, -50%);
+                        background: rgba(78, 115, 223, 0.8);
+                        border: none;
+                        width: 70px;
+                        height: 70px;
+                        border-radius: 50%;
+                        color: white;
+                        font-size: 24px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        cursor: pointer;
+                        transition: all 0.3s;
+                    }
+
+                    .play-button:hover {
+                        background: var(--primary-color);
+                        transform: translate(-50%, -50%) scale(1.1);
+                    }
+
+                    .video-description {
+                        margin-top: 10px;
+                        color: var(--dark-color);
+                        font-size: 1rem;
+                    }
+                </style>
+
+                <script>
+                    document.querySelectorAll('.video-container').forEach(container => {
+                        container.addEventListener('click', function () {
+                            const videoId = this.getAttribute('data-video-id');
+                            this.innerHTML = `
+            <iframe 
+                width="50%" 
+                height="200" 
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        `;
+                        });
+                    });
+                </script>
+            </section>
+
+            <!-- قسم لوحة التحكم -->
+            <section id="dashboard" class="docs-section">
+                <h2><i class="fas fa-tachometer-alt"></i> لوحة التحكم</h2>
+                <p>لوحة التحكم تقدم نظرة عامة على أداء نظامك العقاري مع إحصائيات ومؤشرات رئيسية.</p>
+
+                <div class="row">
+                    <div class="feature-card">
+                        <i class="fas fa-building"></i>
+                        <h4>إجمالي العقارات</h4>
+                        <p>يعرض عدد العقارات المسجلة في النظام مع نسبة التغير عن الشهر السابق.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h4>إجمالي المستأجرين</h4>
+                        <p>يظهر عدد المستأجرين النشطين في النظام مع إمكانية التصفية حسب نوع العقار.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h4>إجمالي الإيرادات</h4>
+                        <p>يعرض إجمالي الإيرادات مع مقارنة بالفترة السابقة وإمكانية التصفية حسب النطاق الزمني.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-tools"></i>
+                        <h4>طلبات الصيانة</h4>
+                        <p>يظهر عدد طلبات الصيانة حسب حالتها (معلقة، قيد التنفيذ، مكتملة).</p>
+                    </div>
+
+
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>الرسوم البيانية</h4>
+                        <p>توفر لوحة التحكم عدة رسوم بيانية لتحليل البيانات:</p>
+                        <ul>
+                            <li>رسم بياني للإيرادات الشهرية</li>
+                            <li>رسم بياني لمعدل شغل العقارات</li>
+                            <li>رسم بياني لتوزيع أنواع العقارات</li>
+                        </ul>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-bell"></i>
+                        <h4>الإشعارات الحديثة</h4>
+                        <p>يعرض قسم الإشعارات أحدث الأنشطة في النظام مثل:</p>
+                        <ul>
+                            <li>عقود جديدة</li>
+                            <li>مدفوعات مستحقة</li>
+                            <li>طلبات صيانة جديدة</li>
+                            <li>تجديد عقود</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم إدارة العقارات -->
+            <section id="properties" class="docs-section">
+                <h2><i class="fas fa-building"></i> إدارة العقارات</h2>
+                <p>يتيح لك هذا القسم إدارة جميع العقارات المسجلة في النظام مع تفاصيل كاملة عن كل عقار.</p>
+
+                <!-- قسم إضافة عقار جديد -->
+                <section id="addProperty" class="docs-section">
+                    <h3 style="color: #4e73df;"><i class="fas fa-plus-circle"></i> إضافة عقار جديد</h3>
+                    <p>لإضافة عقار جديد إلى النظام، اتبع هذه الخطوات:</p>
+                    <div class="steps">
+                        <div class="step">
+                            <h4> انتقل إلى إدارة العقارات</h4>
+                            <p>من القائمة الجانبية، انقر على <strong>"إدارة العقارات"</strong> ثم <strong>"إضافة عقار
+                                    جديد"</strong>.</p>
+                        </div>
+                        <div class="step">
+                            <h4> املأ معلومات العقار</h4>
+                            <p>املأ النموذج بالمعلومات الأساسية للعقار:</p>
+                            <ul>
+                                <li>اسم العقار</li>
+                                <li>نوع العقار (عمارة، فيلا، منزل، إلخ)</li>
+                                <li>العنوان والمدينة</li>
+                                <li>عدد الوحدات</li>
+                                <li>سنة البناء</li>
+                                <li> يمكنك اضافة صورة للعقار</li>
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle"></i> <strong>ملاحظة:</strong> الحد الأقصى
+                                    لحجم الملف هو 5MB لكل صورة.
+                                </div>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <h4> احفظ العقار</h4>
+                            <p>انقر على زر <strong>"حفظ العقار"</strong> لإضافة العقار إلى النظام.</p>
+                        </div>
+                        <div class="alert alert-success">
+                            <i class="fas fa-lightbulb"></i> يمكنك إضافة تفاصيل إضافية مثل المميزات (موقف سيارات، مصعد،
+                            إلخ)
+                            بعد حفظ العقار الأساسي.
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <h3 class="video-title">كيفية إضافة عقار جديد في نظام عقاري بلس</h3>
+
+                        <div class="video-container" data-video-id="oHEp2YlQNYE">
+                            <img src="picture\Gemini_Generated_Image_7je2f27je2f27je2.png" alt="شرح إضافة عقار"
+                                class="video-preview">
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+
+                        <p class="video-description">شاهد هذا الفيديو لتعلم كيفية إضافة عقار خطوة بخطوة</p>
+                    </div>
+
+                    <style>
+                        /* تنسيقات الفيديو */
+                        .video-card {
+                            background: white;
+                            border-radius: 8px;
+                            padding: 20px;
+                            margin: 20px 0;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                        }
+
+                        .video-title {
+                            color: var(--primary-color);
+                            margin-bottom: 15px;
+                            font-size: 1.4rem;
+                        }
+
+                        .video-container {
+                            position: relative;
+                            border-radius: 8px;
+                            overflow: hidden;
+                            cursor: pointer;
+                        }
+
+                        .video-preview {
+                            width: 50%;
+                            display: block;
+                            transition: transform 0.3s;
+                        }
+
+                        .video-container:hover .video-preview {
+                            transform: scale(1.02);
+                        }
+
+                        .play-button {
+                            position: absolute;
+                            top: 50%;
+                            left: 75%;
+                            transform: translate(-50%, -50%);
+                            background: rgba(78, 115, 223, 0.8);
+                            border: none;
+                            width: 70px;
+                            height: 70px;
+                            border-radius: 50%;
+                            color: white;
+                            font-size: 24px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        }
+
+                        .play-button:hover {
+                            background: var(--primary-color);
+                            transform: translate(-50%, -50%) scale(1.1);
+                        }
+
+                        .video-description {
+                            margin-top: 10px;
+                            color: var(--dark-color);
+                            font-size: 1rem;
+                        }
+                    </style>
+
+                    <script>
+                        document.querySelectorAll('.video-container').forEach(container => {
+                            container.addEventListener('click', function () {
+                                const videoId = this.getAttribute('data-video-id');
+                                this.innerHTML = `
+            <iframe 
+                width="50%" 
+                height="200" 
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        `;
+                            });
+                        });
+                    </script>
+
+                </section>
+
+
+                <div class="feature-card">
+                    <i class="fas fa-info-circle"></i>
+                    <h4>حالات العقار</h4>
+                    <p>يمكن أن يكون العقار في إحدى الحالات التالية:</p>
+                    <ul>
+                        <li><span class="status-badge status-active">نشط</span> - متاح للإيجار</li>
+                        <li><span class="status-badge status-inactive">غير نشط</span> - غير متاح للإيجار</li>
+                        <li><span class="status-badge"
+                                style="background-color: rgba(246, 194, 62, 0.1); color: var(--warning-color);">قيد
+                                الصيانة</span> - تحت الصيانة</li>
+                    </ul>
+                </div>
+            </section>
+
+
+            <!-- قسم إدارة العقارات -->
+            <section id="manageProperties" class="docs-section">
+                <h2><i class="fas fa-edit"></i> إدارة العقارات</h2>
+                <p>صفحة إدارة العقارات تتيح لك عرض وتعديل جميع العقارات المسجلة في النظام:</p>
+                <div class="features">
+                    <div class="feature-box">
+                        <div class="feature-icon bg-primary">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>البحث والتصفية</h4>
+                        <p>يمكنك البحث عن عقار معين باستخدام شريط البحث أو تصفية العقارات حسب النوع أو الموقع.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-success">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h4>تعديل العقارات</h4>
+                        <p>انقر على زر التعديل بجوار أي عقار لتحديث معلوماته.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-warning">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <h4>حذف العقارات</h4>
+                        <p>يمكنك حذف العقارات غير المستخدمة بعد التأكيد.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-info">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h4>عرض التفاصيل</h4>
+                        <p>انقر على اسم العقار لعرض صفحة التفاصيل الكاملة.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم تفاصيل العقار -->
+            <section id="propertyDetails" class="docs-section">
+                <h2><i class="fas fa-info-circle"></i> تفاصيل العقار</h2>
+                <p>صفحة تفاصيل العقار تعرض جميع المعلومات المتعلقة بعقار معين:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <h4>معلومات أساسية</h4>
+                            <ul>
+                                <li>اسم العقار ونوعه</li>
+                                <li>العنوان الكامل</li>
+                                <li>سنة البناء</li>
+                                <li>عدد الوحدات</li>
+                                <li>الوحدات الشاغرة</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <h4>معلومات إضافية</h4>
+                            <ul>
+                                <li>معرض الصور</li>
+                                <li>قائمة المميزات</li>
+                                <li>تاريخ الإضافة والتحديث</li>
+                                <li>حالة العقار (نشط، تحت الصيانة، إلخ)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> من صفحة التفاصيل يمكنك إدارة الوحدات السكنية التابعة للعقار
+                    وإضافة ملاحظات خاصة.
+                </div>
+            </section>
+
+            <!-- قسم إدارة المستأجرين -->
+            <section id="tenants" class="docs-section">
+                <h2><i class="fas fa-users"></i> إدارة المستأجرين</h2>
+                <p>يتيح لك هذا القسم إدارة جميع المستأجرين المسجلين في النظام وعقودهم الإيجارية.</p>
+                <!-- قسم إضافة مستأجر جديد -->
+                <section id="addTenant" class="docs-section">
+                    <h3 style="color: #4e73df;"><i class="fas fa-user-plus"></i> إضافة مستأجر جديد</h3>
+                    <p>لإضافة مستأجر جديد إلى النظام، اتبع هذه الخطوات:</p>
+                    <div class="steps">
+                        <div class="step">
+                            <h4> انتقل إلى إدارة المستأجرين</h4>
+                            <p>من القائمة الجانبية، انقر على <strong>"إدارة المستأجرين"</strong> ثم <strong>"إضافة
+                                    مستأجر جديد"</strong>.</p>
+                        </div>
+                        <div class="step">
+                            <h4> املأ المعلومات الشخصية</h4>
+                            <p>املأ النموذج بالمعلومات الشخصية للمستأجر:</p>
+                            <ul>
+                                <li>الاسم الكامل</li>
+                                <li>البريد الإلكتروني</li>
+                                <li>رقم الهاتف</li>
+                                <li>رقم الهوية/الإقامة</li>
+                                <div class="alert alert-primary">
+                                    <i class="fas fa-info-circle"></i> تأكد من صحة المعلومات المدخلة خاصة رقم الهوية
+                                    وتواريخ العقد.
+                                </div>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <h4> حدد العقار والوحدة</h4>
+                            <p>اختر العقار والوحدة السكنية التي سيستأجرها المستأجر.</p>
+                        </div>
+                        <div class="step">
+                            <h4> حدد تفاصيل العقد</h4>
+                            <p>أدخل تفاصيل عقد الإيجار:</p>
+                            <ul>
+                                <li>تاريخ بدء العقد</li>
+                                <li>تاريخ انتهاء العقد</li>
+                                <li>قيمة الإيجار الشهري</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <h4> أرفق المستندات</h4>
+                            <p>يمكنك رفع مستندات المستأجر مثل صورة الهوية أو عقد الإيجار.</p>
+                        </div>
+                        <div class="step">
+                            <h4> احفظ المستأجر</h4>
+                            <p>انقر على زر <strong>"حفظ المستأجر"</strong> لإضافته إلى النظام.</p>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <h3 class="video-title">كيفية إضافة مستأجر جديد في نظام عقاري بلس</h3>
+
+                        <div class="video-container" data-video-id="-ByKEeS9GI0">
+                            <img src="picture\Gemini_Generated_Image_7je2f27je2f27je2.png" alt="شرح إضافة مستأجر"
+                                class="video-preview">
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+
+                        <p class="video-description">شاهد هذا الفيديو لتعلم كيفية إضافة مستأجر جديد خطوة بخطوة</p>
+                    </div>
+
+                    <style>
+                        /* تنسيقات الفيديو */
+                        .video-card {
+                            background: white;
+                            border-radius: 8px;
+                            padding: 20px;
+                            margin: 20px 0;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                        }
+
+                        .video-title {
+                            color: var(--primary-color);
+                            margin-bottom: 15px;
+                            font-size: 1.4rem;
+                        }
+
+                        .video-container {
+                            position: relative;
+                            border-radius: 8px;
+                            overflow: hidden;
+                            cursor: pointer;
+                        }
+
+                        .video-preview {
+                            width: 50%;
+                            display: block;
+                            transition: transform 0.3s;
+                        }
+
+                        .video-container:hover .video-preview {
+                            transform: scale(1.02);
+                        }
+
+                        .play-button {
+                            position: absolute;
+                            top: 50%;
+                            left: 75%;
+                            transform: translate(-50%, -50%);
+                            background: rgba(78, 115, 223, 0.8);
+                            border: none;
+                            width: 70px;
+                            height: 70px;
+                            border-radius: 50%;
+                            color: white;
+                            font-size: 24px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        }
+
+                        .play-button:hover {
+                            background: var(--primary-color);
+                            transform: translate(-50%, -50%) scale(1.1);
+                        }
+
+                        .video-description {
+                            margin-top: 10px;
+                            color: var(--dark-color);
+                            font-size: 1rem;
+                        }
+                    </style>
+
+                    <script>
+                        document.querySelectorAll('.video-container').forEach(container => {
+                            container.addEventListener('click', function () {
+                                const videoId = this.getAttribute('data-video-id');
+                                this.innerHTML = `
+            <iframe 
+                width="50%" 
+                height="200" 
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        `;
+                            });
+                        });
+                    </script>
+                </section>
+
+            </section>
+            <!-- قسم إدارة المستأجرين -->
+            <section id="manageTenants" class="docs-section">
+                <h2><i class="fas fa-user-cog"></i> إدارة المستأجرين</h2>
+                <p>صفحة إدارة المستأجرين تتيح لك عرض وتعديل جميع المستأجرين المسجلين في النظام:</p>
+                <div class="features">
+                    <div class="feature-box">
+                        <div class="feature-icon bg-primary">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>البحث والتصفية</h4>
+                        <p>ابحث عن مستأجر معين بالاسم أو رقم الهاتف أو رقم الوحدة.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-success">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h4>تعديل بيانات المستأجر</h4>
+                        <p>انقر على زر التعديل لتحديث معلومات المستأجر.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-warning">
+                            <i class="fas fa-file-contract"></i>
+                        </div>
+                        <h4>إدارة العقود</h4>
+                        <p>عرض وتجديد عقود الإيجار للمستأجرين.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-info">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h4>عرض التفاصيل</h4>
+                        <p>انقر على اسم المستأجر لعرض صفحة التفاصيل الكاملة.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم عقود الإيجار -->
+            <section id="tenantContracts" class="docs-section">
+                <h2><i class="fas fa-file-signature"></i> عقود الإيجار</h2>
+                <p>يمكنك إدارة عقود الإيجار من خلال صفحة تفاصيل المستأجر:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <h4>عرض العقد الحالي</h4>
+                            <ul>
+                                <li>تاريخ بدء العقد</li>
+                                <li>تاريخ انتهاء العقد</li>
+                                <li>قيمة الإيجار الشهري</li>
+                                <li>حالة العقد (نشط، منتهي، قريب الانتهاء)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <h4>إجراءات العقد</h4>
+                            <ul>
+                                <li>تجديد العقد</li>
+                                <li>تعديل شروط العقد</li>
+                                <li>إنهاء العقد مبكراً</li>
+                                <li>تحميل نسخة من العقد</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-success">
+                    <i class="fas fa-lightbulb"></i> يقوم النظام بإرسال تنبيهات قبل انتهاء العقود بوقت كافٍ لاتخاذ
+                    الإجراء المناسب.
+                </div>
+            </section>
+
+
+
+            <!-- قسم إدارة المدفوعات -->
+            <section id="payments" class="docs-section">
+                <h2><i class="fas fa-money-bill-wave"></i> إدارة المدفوعات</h2>
+                <p>يتيح لك هذا القسم إدارة جميع المدفوعات والإيرادات في النظام.</p>
+
+                <!-- قسم تسجيل دفعة جديدة -->
+                <section id="addPayment" class="docs-section">
+                    <h3 style="color: #4e73df;"><i class="fas fa-money-bill-alt"></i> تسجيل دفعة جديدة</h3>
+                    <p>لتسجيل دفعة جديدة في النظام، اتبع هذه الخطوات:</p>
+                    <div class="steps">
+                        <div class="step">
+                            <h4>انتقل إلى إدارة الدفعات</h4>
+                            <p>من القائمة الجانبية، انقر على <strong>"إدارة الدفعات"</strong> ثم <strong>"تسجيل دفعة
+                                    جديدة"</strong>.</p>
+                        </div>
+                        <div class="step">
+                            <h4> حدد المستأجر والعقار</h4>
+                            <p>اختر المستأجر والعقار المرتبط بالدفعة.</p>
+                        </div>
+                        <div class="step">
+                            <h4> أدخل تفاصيل الدفعة</h4>
+                            <p>املأ المعلومات التالية:</p>
+                            <ul>
+                                <li>نوع الدفعة (إيجار، صيانة، إلخ)</li>
+                                <li>المبلغ</li>
+                                <li>تاريخ الدفع</li>
+                                <li>طريقة الدفع</li>
+                                <li>رقم الإيصال</li>
+                            </ul>
+                        </div>
+                        <div class="step">
+                            <h4> أرفق مستند الدفع</h4>
+                            <p>يمكنك رفع صورة أو ملف للإيصال.</p>
+                        </div>
+                        <div class="step">
+                            <h4> احفظ الدفعة</h4>
+                            <p>انقر على زر <strong>"حفظ الدفعة"</strong> لتسجيلها في النظام.</p>
+                        </div>
+                        <div class="alert alert-primary">
+                            <i class="fas fa-info-circle"></i> يمكنك جدولة تذكير للمستأجرين بالدفعات المستحقة من خلال
+                            إعدادات النظام.
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <h3 class="video-title">كيفية تسجيل دفعة جديدة في نظام عقاري بلس</h3>
+
+                        <div class="video-container" data-video-id="3rDUW3stTzc">
+                            <img src="picture\Gemini_Generated_Image_7je2f27je2f27je2.png" alt="شرح تسجيل دفعة"
+                                class="video-preview">
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+
+                        <p class="video-description">شاهد هذا الفيديو لتعلم كيفية تسجيل دفعة جديدة خطوة بخطوة</p>
+                    </div>
+
+                    <style>
+                        /* تنسيقات الفيديو */
+                        .video-card {
+                            background: white;
+                            border-radius: 8px;
+                            padding: 20px;
+                            margin: 20px 0;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                        }
+
+                        .video-title {
+                            color: var(--primary-color);
+                            margin-bottom: 15px;
+                            font-size: 1.4rem;
+                        }
+
+                        .video-container {
+                            position: relative;
+                            border-radius: 8px;
+                            overflow: hidden;
+                            cursor: pointer;
+                        }
+
+                        .video-preview {
+                            width: 50%;
+                            display: block;
+                            transition: transform 0.3s;
+                        }
+
+                        .video-container:hover .video-preview {
+                            transform: scale(1.02);
+                        }
+
+                        .play-button {
+                            position: absolute;
+                            top: 50%;
+                            left: 75%;
+                            transform: translate(-50%, -50%);
+                            background: rgba(78, 115, 223, 0.8);
+                            border: none;
+                            width: 70px;
+                            height: 70px;
+                            border-radius: 50%;
+                            color: white;
+                            font-size: 24px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        }
+
+                        .play-button:hover {
+                            background: var(--primary-color);
+                            transform: translate(-50%, -50%) scale(1.1);
+                        }
+
+                        .video-description {
+                            margin-top: 10px;
+                            color: var(--dark-color);
+                            font-size: 1rem;
+                        }
+                    </style>
+
+                    <script>
+                        document.querySelectorAll('.video-container').forEach(container => {
+                            container.addEventListener('click', function () {
+                                const videoId = this.getAttribute('data-video-id');
+                                this.innerHTML = `
+            <iframe 
+                width="50%" 
+                height="200" 
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        `;
+                            });
+                        });
+                    </script>
+                </section>
+            </section>
+
+
+
+            <!-- قسم إدارة الدفعات -->
+            <section id="managePayments" class="docs-section">
+                <h2><i class="fas fa-money-check-alt"></i> إدارة الدفعات</h2>
+                <p>صفحة إدارة الدفعات تتيح لك عرض وتعديل جميع الدفعات المسجلة في النظام:</p>
+                <div class="features">
+                    <div class="feature-box">
+                        <div class="feature-icon bg-primary">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h4>البحث والتصفية</h4>
+                        <p>ابحث عن دفعات معينة حسب المستأجر أو العقار أو تاريخ الدفع.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-success">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h4>تعديل الدفعات</h4>
+                        <p>يمكنك تعديل تفاصيل الدفعة إذا لزم الأمر.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-warning">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <h4>حذف الدفعات</h4>
+                        <p>يمكنك حذف الدفعات المسجلة خطأً بعد التأكيد.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-info">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h4>عرض التفاصيل</h4>
+                        <p>انقر على تفاصيل الدفعة لعرض المعلومات الكاملة.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم تقارير الدفعات -->
+            <section id="paymentReports" class="docs-section">
+                <h2><i class="fas fa-file-invoice-dollar"></i> تقارير الدفعات</h2>
+                <p>يوفر النظام عدة أنواع من التقارير المالية:</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <i class="fas fa-calendar-week"></i>
+                            <h4>تقارير شهرية</h4>
+                            <p>عرض إجمالي الدفعات المستلمة خلال شهر معين.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <i class="fas fa-user"></i>
+                            <h4>تقارير حسب المستأجر</h4>
+                            <p>عرض سجل الدفعات لمستأجر معين.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <i class="fas fa-building"></i>
+                            <h4>تقارير حسب العقار</h4>
+                            <p>عرض الإيرادات من عقار معين خلال فترة محددة.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- قسم إدارة الصيانة -->
+            <section id="maintenance" class="docs-section">
+                <h2><i class="fas fa-tools"></i> إدارة الصيانة</h2>
+                <p>يتيح لك هذا القسم إدارة جميع طلبات الصيانة للعقارات.</p>
+                <div class="features">
+                    <div class="feature-box">
+                        <div class="feature-icon bg-primary">
+                            <i class="fas fa-filter"></i>
+                        </div>
+                        <h4>تصفية الطلبات</h4>
+                        <p>تصفية الطلبات حسب الحالة (جديد، قيد التنفيذ، مكتمل) أو الأولوية.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-success">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <h4>تحديث الحالة</h4>
+                        <p>تحديث حالة الطلب أثناء تقدم العمل.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-info">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h4>عرض التفاصيل</h4>
+                        <p> انقر على عرض التفاصيل لعرض تفاصيل طلب الصيانة</p>
+                    </div>
+                </div>
+            </section>
+
+
+
+            <!-- قسم التقارير والإحصائيات -->
+            <section id="reports" class="docs-section">
+                <h2><i class="fas fa-chart-bar"></i> التقارير </h2>
+                <p>يوفر النظام مجموعة متكاملة من التقارير لتحليل أداء عقاراتك.</p>
+
+                <div class="feature-card">
+                    <i class="fas fa-file-alt"></i>
+                    <h4>أنواع التقارير المتاحة</h4>
+                    <ul>
+                        <li>تقارير مالية (إيرادات، مصروفات، أرباح)</li>
+                        <li>تقارير إشغال العقارات</li>
+                        <li>تقارير الصيانة والتكاليف</li>
+                    </ul>
+                    <div class="alert alert-primary">
+                        <i class="fas fa-info-circle"></i> يمكنك تصدير التقارير إلى صيغ مختلفة مثل PDF أو Excel .
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم التقارير المالية -->
+            <section id="financialReports" class="docs-section">
+                <h2><i class="fas fa-file-invoice"></i> التقارير المالية</h2>
+                <p>يوفر النظام مجموعة متكاملة من التقارير المالية:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <h4>تقارير الإيرادات</h4>
+                            <ul>
+                                <li>الإيرادات الشهرية والسنوية</li>
+                                <li>مقارنة الإيرادات بين الفترات</li>
+                                <li>تحليل مصادر الإيرادات</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <h4>تقارير المصروفات</h4>
+                            <ul>
+                                <li>مصروفات الصيانة</li>
+                                <li>مصروفات التشغيل</li>
+                                <li>تحليل التكاليف</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- قسم تقارير الإشغال -->
+
+                <h2><i class="fas fa-bed"></i> تقارير الإشغال</h2>
+                <p>تقارير الإشغال تساعدك على تحليل أداء عقاراتك:</p>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="feature-card">
+                            <i class="fas fa-percentage"></i>
+                            <h4>معدلات الإشغال</h4>
+                            <p>نسبة الوحدات المشغولة إلى الإجمالي.</p>
+                        </div>
+                    </div>
+                    <div class="alert alert-success">
+                        <i class="fas fa-lightbulb"></i> تساعدك هذه التقارير في تحديد نقاط الضعف وتحسين العائد المالي
+                    </div>
+            </section>
+
+
+            <!-- قسم تصدير التقارير -->
+            <section id="exportReports" class="docs-section">
+                <h2><i class="fas fa-file-export"></i> تصدير التقارير</h2>
+                <p>يمكنك تصدير أي تقرير إلى عدة صيغ لمشاركته مع الآخرين:</p>
+                <div class="steps">
+                    <div class="step">
+                        <h4> انتقل إلى التقارير</h4>
+                        <p>من القائمة الجانبية، انقر على <strong>"التقارير "</strong>.</p>
+                    </div>
+                    <div class="step">
+                        <h4> اختر التقرير المطلوب</h4>
+                        <p>اختر نوع التقرير والفترة الزمنية.</p>
+                    </div>
+                    <div class="step">
+                        <h4> اضغط على تصدير</h4>
+                        <p>انقر على زر <strong>"تصدير التقرير"</strong>.</p>
+                    </div>
+                    <div class="step">
+                        <h4> اختر الصيغة</h4>
+                        <p>اختر صيغة التصدير المطلوبة (PDF, Excel).</p>
+                    </div>
+                    <div class="step">
+                        <h4> احفظ الملف</h4>
+                        <p>حدد موقع حفظ الملف على جهازك.</p>
+                    </div>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> بعض التقارير الكبيرة قد تستغرق وقتاً أطول في التصدير
+                        حسب
+                        كمية البيانات.
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- قسم إضافة قفل جديد -->
+            <section id="smartLocks" class="docs-section">
+                <h2><i class="fas fa-fw fa-lock"></i>الأقفال الذكية</h2>
+                <section id="addNewLock" class="docs-section">
+                    <h3 style="color: #4e73df;"><i class="fas fa-plus-circle"></i> إضافة قفل جديد</h3>
+                    <p>يتيح لك نظام عقاري بلس إضافة وإدارة الأقفال الذكية بسهولة. فيما يلي دليل خطوة بخطوة لإضافة قفل
+                        جديد:
+                    </p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <h4>الوصول إلى صفحة الأقفال الذكية</h4>
+                            <p>من القائمة الجانبية، انقر على <strong>"الأقفال الذكية"</strong> ثم اضغط على زر
+                                <button class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> إضافة قفل
+                                    جديد</button>
+                                في
+                                الزاوية العلوية اليمنى.
+                            </p>
+
+                        </div>
+
+                        <div class="step">
+                            <h4>تعبئة معلومات القفل الأساسية</h4>
+                            <p>في النموذج الذي يظهر، قم بتعبئة الحقول التالية:</p>
+                            <div class="feature-card">
+                                <i class="fas fa-key"></i>
+                                <h4>المعلومات المطلوبة</h4>
+                                <ul>
+                                    <li><strong>اسم القفل:</strong> اسم واضح يميز القفل (مثال: "القفل الرئيسي - عمارة
+                                        الأماني")</li>
+                                    <li><strong>العقار:</strong> اختر العقار الذي ينتمي إليه القفل من القائمة المنسدلة
+                                    </li>
+                                    <li><strong>نوع القفل:</strong> حدد نوع القفل الذكي من الأنواع المتاحة</li>
+                                    <li><strong>الرقم التسلسلي:</strong> أدخل الرقم الفريد للقفل كما هو مدون على الجهاز
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <h4> إعدادات إضافية للقفل</h4>
+                            <p>قم بتعيين الإعدادات الإضافية للقفل حسب الحاجة:</p>
+                            <div class="feature-card">
+                                <i class="fas fa-cog"></i>
+                                <h4>خيارات إضافية</h4>
+                                <ul>
+                                    <li><strong>تاريخ التركيب:</strong> حدد تاريخ تركيب القفل في العقار</li>
+                                    <li><strong>الحالة:</strong> اختر حالة القفل (نشط، غير نشط، تحت الصيانة)</li>
+                                    <li><strong>ملاحظات:</strong> أي ملاحظات إضافية عن القفل (اختياري)</li>
+                                    <li><strong>صورة القفل:</strong> يمكنك رفع صورة للقفل لتسهيل التعرف عليه (اختياري)
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-circle"></i> تأكد من صحة المعلومات المدخلة قبل الحفظ.
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <h4> حفظ القفل الجديد</h4>
+                            <p>بعد تعبئة جميع الحقول المطلوبة:</p>
+                            <ol>
+                                <li>اضغط على زر <button class="btn btn-primary btn-sm"><i class="fas fa-save"></i> حفظ
+                                        القفل</button></li>
+                                <li>انتظر حتى تظهر رسالة التأكيد بنجاح العملية</li>
+
+                            </ol>
+
+                        </div>
+
+
+                        <div class="feature-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>نصائح مهمة</h4>
+                            <ul>
+                                <li>احتفظ بالرقم التسلسلي للقفل في مكان آمن لاستخدامه في المستقبل</li>
+                                <li>يمكنك تعديل معلومات القفل لاحقاً من صفحة تفاصيل القفل</li>
+                                <li>تأكد من أن القفل متصل بالإنترنت ويعمل بشكل صحيح قبل إضافته للنظام</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <h3 class="video-title">كيفية إضافة قفل جديد في نظام عقاري بلس</h3>
+
+                        <div class="video-container" data-video-id="l9v36lxbeec">
+                            <img src="picture\Gemini_Generated_Image_7je2f27je2f27je2.png" alt="شرح إضافة قفل"
+                                class="video-preview">
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+
+                        <p class="video-description">شاهد هذا الفيديو لتعلم كيفية إضافة قفل جديد خطوة بخطوة</p>
+                    </div>
+
+                    <style>
+                        /* تنسيقات الفيديو */
+                        .video-card {
+                            background: white;
+                            border-radius: 8px;
+                            padding: 20px;
+                            margin: 20px 0;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                        }
+
+                        .video-title {
+                            color: var(--primary-color);
+                            margin-bottom: 15px;
+                            font-size: 1.4rem;
+                        }
+
+                        .video-container {
+                            position: relative;
+                            border-radius: 8px;
+                            overflow: hidden;
+                            cursor: pointer;
+                        }
+
+                        .video-preview {
+                            width: 50%;
+                            display: block;
+                            transition: transform 0.3s;
+                        }
+
+                        .video-container:hover .video-preview {
+                            transform: scale(1.02);
+                        }
+
+                        .play-button {
+                            position: absolute;
+                            top: 50%;
+                            left: 75%;
+                            transform: translate(-50%, -50%);
+                            background: rgba(78, 115, 223, 0.8);
+                            border: none;
+                            width: 70px;
+                            height: 70px;
+                            border-radius: 50%;
+                            color: white;
+                            font-size: 24px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        }
+
+                        .play-button:hover {
+                            background: var(--primary-color);
+                            transform: translate(-50%, -50%) scale(1.1);
+                        }
+
+                        .video-description {
+                            margin-top: 10px;
+                            color: var(--dark-color);
+                            font-size: 1rem;
+                        }
+                    </style>
+
+                    <script>
+                        document.querySelectorAll('.video-container').forEach(container => {
+                            container.addEventListener('click', function () {
+                                const videoId = this.getAttribute('data-video-id');
+                                this.innerHTML = `
+            <iframe 
+                width="50%" 
+                height="200" 
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        `;
+                            });
+                        });
+                    </script>
+                </section>
+            </section>
+
+            <!-- قسم التحكم في الأقفال الذكية -->
+            <section id="smartLocksControl" class="docs-section">
+                <h2><i class="fas fa-key"></i> التحكم في الأقفال الذكية</h2>
+                <p>يتيح لك نظام عقاري بلس التحكم الكامل في الأقفال الذكية المتصلة بالنظام. فيما يلي دليل خطوة بخطوة
+                    للتحكم في الأقفال:</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <h4> الوصول إلى صفحة الأقفال الذكية</h4>
+                        <p>من القائمة الجانبية، انقر على <strong>" الأقفال الذكية"</strong> .</p>
+                    </div>
+                    <div class="step">
+                        <h4> عرض قائمة الأقفال</h4>
+                        <p>ستظهر لك قائمة بجميع الأقفال المسجلة في النظام مع حالتها الحالية (مفتوح/مقفول).</p>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i> يمكنك تصفية الأقفال حسب العقار أو النوع أو الحالة.
+                        </div>
+                    </div>
+                    <div class="step">
+                        <h4> فتح أو قفل الأقفال</h4>
+                        <p>للبحث عن قفل معين، استخدم شريط البحث أو تصفح القائمة. ثم انقر على زر <strong>"التحكم في
+                                القفل"</strong> (أيقونة المفتاح).</p>
+                        <div class="feature-card">
+                            <i class="fas fa-key"></i>
+                            <h4>خيارات التحكم في القفل</h4>
+                            <ul>
+                                <li><strong>فتح دائم:</strong> يفتح القفل حتى تقوم بقفله يدوياً</li>
+                                <li><strong>قفل الآن:</strong> يقفل القفل فوراً</li>
+                                <li><strong>فتح مؤقت:</strong> يفتح القفل لمدة محددة ثم يقفل تلقائياً</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <!-- قسم إدارة الإشعارات -->
+            <section id="notifications" class="docs-section">
+                <h2><i class="fas fa-bell"></i> الإشعارات</h2>
+                <p>يتيح لك نظام عقاري بلس إرسال وتتبع جميع الإشعارات للمستأجرين بسهولة.
+                </p>
+                <!-- قسم إنشاء إشعار جديد -->
+                <section id="createNotification" class="docs-section">
+                    <h3 style="color: #4e73df;"><i class="fas fa-plus-circle"></i> إنشاء إشعار جديد</h3>
+                    <p> فيما يلي دليل تفصيلي لإنشاء إشعار جديد:</p>
+
+                    <div class="steps">
+                        <div class="step">
+                            <h4>: الوصول إلى صفحة الإشعارات</h4>
+                            <p>من القائمة الجانبية، انقر على <strong>"الإشعارات"</strong> ثم اضغط على زر <button
+                                    class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> إشعار جديد</button> في
+                                الزاوية العلوية اليسرى.</p>
+
+                        </div>
+
+                        <div class="step">
+                            <h4> تعبئة معلومات الإشعار الأساسية</h4>
+                            <p>في النموذج الذي يظهر، قم بتعبئة الحقول التالية:</p>
+                            <div class="feature-card">
+                                <i class="fas fa-info-circle"></i>
+                                <h4>المعلومات الأساسية</h4>
+                                <ul>
+                                    <li><strong>نوع الإشعار:</strong> اختر من القائمة المنسدلة (دفع إيجار، صيانة، عقد
+                                        إيجار، عام، عاجل)</li>
+                                    <li><strong>الأولوية:</strong> حدد مستوى أهمية الإشعار (عادي، مرتفع، عاجل)</li>
+                                    <li><strong>عنوان الإشعار:</strong> اكتب عنواناً واضحاً يعبر عن محتوى الإشعار</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <h4> تحديد المستلمين</h4>
+                            <p>اختر الجهات التي تريد إرسال الإشعار لها:</p>
+                            <div class="feature-card">
+                                <i class="fas fa-users"></i>
+                                <h4>خيارات المستلمين</h4>
+                                <ul>
+                                    <li><strong>جميع المستأجرين:</strong> لإرسال الإشعار لجميع المستأجرين</li>
+                                    <li><strong>مستأجر معين:</strong> يمكنك اختيار مستأجر أو عدة مستأجرين</li>
+
+                                </ul>
+                            </div>
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-circle"></i> يمكنك اختيار أكثر من مستلم باستخدام زر Ctrl
+                                أثناء الاختيار.
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <h4> كتابة محتوى الإشعار</h4>
+                            <p>قم بكتابة نص الإشعار بشكل واضح ومختصر:</p>
+                            <div class="feature-card">
+                                <i class="fas fa-edit"></i>
+                                <h4>نصائح لكتابة الإشعار</h4>
+                                <ul>
+                                    <li>ابدأ بتحية مناسبة (عزيزي المستأجر، السادة المستأجرين، إلخ)</li>
+                                    <li>اذكر الغرض من الإشعار بوضوح</li>
+                                    <li>أضف أي تفاصيل مهمة (تواريخ، مبالغ، إرشادات)</li>
+                                    <li>اختتم بشكر أو توقيع مناسب</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="step">
+                            <h4> إرسال الإشعار</h4>
+                            <p>بعد التأكد من صحة جميع المعلومات:</p>
+                            <ol>
+                                <li>اضغط على زر <button class="btn btn-primary btn-sm"><i
+                                            class="fas fa-paper-plane"></i> إرسال الإشعار</button></li>
+                                <li>انتظر حتى تظهر رسالة التأكيد بنجاح العملية</li>
+                                <li>سيتم توجيهك تلقائياً إلى صفحة الإشعارات حيث يمكنك رؤية الإشعار الجديد</li>
+                            </ol>
+
+                        </div>
+
+
+                        <div class="feature-card">
+                            <i class="fas fa-lightbulb"></i>
+                            <h4>أفضل الممارسات لإرسال الإشعارات</h4>
+                            <ul>
+                                <li>استخدم العناوين الواضحة التي تعبر عن محتوى الإشعار</li>
+                                <li>حدد الأولوية المناسبة لضمان وصول الإشعار في الوقت المناسب</li>
+                                <li>راجع الإشعار قبل إرساله للتأكد من خلوه من الأخطاء</li>
+                                <li>استخدم نوع الإشعار المناسب لتصنيفه وتسهيل متابعته</li>
+                                <li>احتفظ بسجل للإشعارات المهمة للرجوع إليها لاحقاً</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="video-card">
+                        <h3 class="video-title">كيفية إرسال إشعار جديد في نظام عقاري بلس</h3>
+
+                        <div class="video-container" data-video-id="3xKOTzz2ric">
+                            <img src="picture\Gemini_Generated_Image_7je2f27je2f27je2.png" alt="شرح إرسال إشعار"
+                                class="video-preview">
+                            <button class="play-button">
+                                <i class="fas fa-play"></i>
+                            </button>
+                        </div>
+
+                        <p class="video-description">شاهد هذا الفيديو لتعلم كيفية إرسال إشعار جديد خطوة بخطوة</p>
+                    </div>
+
+                    <style>
+                        /* تنسيقات الفيديو */
+                        .video-card {
+                            background: white;
+                            border-radius: 8px;
+                            padding: 20px;
+                            margin: 20px 0;
+                            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                        }
+
+                        .video-title {
+                            color: var(--primary-color);
+                            margin-bottom: 15px;
+                            font-size: 1.4rem;
+                        }
+
+                        .video-container {
+                            position: relative;
+                            border-radius: 8px;
+                            overflow: hidden;
+                            cursor: pointer;
+                        }
+
+                        .video-preview {
+                            width: 50%;
+                            display: block;
+                            transition: transform 0.3s;
+                        }
+
+                        .video-container:hover .video-preview {
+                            transform: scale(1.02);
+                        }
+
+                        .play-button {
+                            position: absolute;
+                            top: 50%;
+                            left: 75%;
+                            transform: translate(-50%, -50%);
+                            background: rgba(78, 115, 223, 0.8);
+                            border: none;
+                            width: 70px;
+                            height: 70px;
+                            border-radius: 50%;
+                            color: white;
+                            font-size: 24px;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            cursor: pointer;
+                            transition: all 0.3s;
+                        }
+
+                        .play-button:hover {
+                            background: var(--primary-color);
+                            transform: translate(-50%, -50%) scale(1.1);
+                        }
+
+                        .video-description {
+                            margin-top: 10px;
+                            color: var(--dark-color);
+                            font-size: 1rem;
+                        }
+                    </style>
+
+                    <script>
+                        document.querySelectorAll('.video-container').forEach(container => {
+                            container.addEventListener('click', function () {
+                                const videoId = this.getAttribute('data-video-id');
+                                this.innerHTML = `
+            <iframe 
+                width="50%" 
+                height="200" 
+                src="https://www.youtube.com/embed/${videoId}?autoplay=1" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        `;
+                            });
+                        });
+                    </script>
+                </section>
+
+
+            </section>
+            <section id="followNotifications" class="docs-section">
+                <h2><i class="fas fa-clipboard-list"></i> متابعة الإشعارات المرسلة</h2>
+                <p> يمكنك عرض جميع الإشعارات المرسلة في جدول الإشعارات الذي يتضمن: </p>
+                <div class="row">
+                    <div>
+                        <div class="feature-card">
+                            <h4>معلومات أساسية</h4>
+                            <ul>
+                                <li>نوع الإشعار (مع تمييز بالألوان)</li>
+                                <li>محتوى الرسالة</li>
+                                <li>المستلمين وتاريخ الإرسال</li>
+                                <li>حالة الإشعار (مقروء/غير مقروء)</li>
+                            </ul>
+                        </div>
+                    </div>
+            </section>
+
+            <section id="manageNotificationSet" class="docs-section">
+                <h2><i class="fas fa-sliders-h"></i> إدارة إعدادات الإشعارات</h2>
+                <p>يمكنك تخصيص أنواع الإشعارات المراد استقبالها: </p>
+                <div class="row">
+                    <div>
+                        <div>
+                            <ol>
+                                <li>انتقل إلى تبويب "إعدادات الإشعارات"</li>
+                                <li>قم بتفعيل/إلغاء تفعيل أنواع الإشعارات حسب الحاجة</li>
+                                <li>انقر على "حفظ الإعدادات"</li>
+                            </ol>
+                            <div class="feature-card">
+                                <i class="fas fa-cog"></i>
+                                <h4>أنواع الإشعارات المتاحة</h4>
+                                <ul>
+                                    <li><strong>إشعارات الدفع:</strong> تذكير بمواعيد السداد والإيصالات</li>
+                                    <li><strong>إشعارات الصيانة:</strong> طلبات الصيانة والتحديثات</li>
+                                    <li><strong>إشعارات العقود:</strong> تجديد العقود والتنبيهات</li>
+                                    <li><strong>إشعارات عامة:</strong> إعلانات للمستأجرين</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class=>
+                                <div class="feature-card">
+                                    <i class="fas fa-filter"></i>
+                                    <h4>تصفية الإشعارات</h4>
+                                    <p>يمكنك تصفية الإشعارات حسب:</p>
+                                    <ul>
+                                        <li>النوع (دفع، صيانة، عقد)</li>
+                                        <li>الفترة الزمنية</li>
+                                        <li>حالة القراءة</li>
+                                        <li>مستأجر معين</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            </section>
+
+
+
+            <!-- قسم محادثات المستأجرين -->
+            <section id="tenantChat" class="docs-section">
+                <h2><i class="fas fa-comments"></i> المحادثة</h2>
+                <p>يوفر النظام نظام محادثة فوري للتواصل المباشر مع المستأجرين. فيما يلي دليل الاستخدام:</p>
+
+                <div>
+
+
+                    <section id="newConversation" class="docs-section">
+                        <h3 style="color: #4e73df;"><i class="fas fa-comments"></i> بدء محادثة جديدة</h3>
+                        <div class="steps">
+                            <div class="step">
+                                <h4> الوصول إلى صفحة المحادثات</h4>
+                                <p>من القائمة الجانبية، انقر على <strong>
+                                        "المحادثات"</strong>.</p>
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> تأكد من أن لديك صلاحيات بدء محادثات جديدة.
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <h4> اختيار المستأجر</h4>
+                                <p>من القائمة اليمنى:</p>
+                                <ul>
+                                    <li>ابحث عن المستأجر المطلوب باستخدام شريط البحث</li>
+                                    <li>أو قم بالتصفح واختيار المستأجر من القائمة</li>
+                                    <li>انقر على اسم المستأجر لفتح نافذة المحادثة</li>
+                                </ul>
+                            </div>
+
+                            <div class="step">
+                                <h4> عرض سجل المحادثات</h4>
+                                <p>ستظهر نافذة المحادثة تحتوي على:</p>
+                                <div class="feature-card">
+                                    <i class="fas fa-list-ol"></i>
+                                    <h4>مكونات نافذة المحادثة</h4>
+                                    <ul>
+                                        <li>تاريخ المحادثات السابقة (إن وجدت)</li>
+                                        <li>الرسائل المرسلة والمستلمة مع تواريخها</li>
+                                        <li>معلومات المستأجر الأساسية</li>
+                                        <li>حقل لإدخال الرسالة الجديدة</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <h4></i> كتابة الرسالة</h4>
+                                <p>قم بكتابة رسالتك في حقل الإدخال الموجود أسفل الشاشة:</p>
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle"></i> تأكد من صياغة الرسالة بشكل واضح ومهني.
+                                </div>
+                            </div>
+
+                            <div class="step">
+                                <h4>إرسال الرسالة</h4>
+                                <p>لإرسال الرسالة يمكنك:</p>
+                                <ol>
+                                    <li>النقر على زر <button class="btn btn-primary btn-sm"><i
+                                                class="fas fa-paper-plane"></i> إرسال</button></li>
+                                    <li>أو الضغط على زر <kbd>Enter</kbd> في لوحة المفاتيح</li>
+                                </ol>
+                                <div class="alert alert-success">
+                                    <i class="fas fa-check-circle"></i> تم إرسال الرسالة بنجاح وسيتم إعلام المستأجر بها.
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+                    </section>
+
+            </section>
+            <section id="manageConversation" class="docs-section">
+                <div>
+
+
+                    <h3 style="color: #4e73df;"> <i class="fas fa-comments"></i> إدارة المحادثات</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="feature-card">
+                                <i class="fas fa-list"></i>
+                                <h4>قائمة المحادثات</h4>
+                                <ul>
+                                    <li>المحادثات مرتبة حسب الأحدث</li>
+                                    <li>إشعارات الرسائل الجديدة تظهر بعلامة حمراء</li>
+                                    <li>عرض آخر رسالة لكل محادثة</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-card">
+                                <i class="fas fa-search"></i>
+                                <h4>البحث في المحادثات</h4>
+                                <p>يمكنك البحث عن محادثات محددة باستخدام:</p>
+                                <ul>
+                                    <li>اسم المستأجر</li>
+                                    <li>كلمات من المحادثة</li>
+                                    <li>الفترة الزمنية</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- قسم الإعدادات -->
+            <section id="settings" class="docs-section">
+                <h2><i class="fas fa-cog"></i> الإعدادات</h2>
+                <p>يتيح لك هذا القسم تخصيص إعدادات النظام حسب احتياجاتك.</p>
+
+                <div class="feature-card">
+                    <i class="fas fa-sliders-h"></i>
+                    <h4>أقسام الإعدادات</h4>
+                    <ul>
+                        <li>إعدادات الحساب الشخصي</li>
+                        <li>إعدادات طرق الدفع</li>
+                        <li>إعدادات الأقفال الذكية</li>
+                        <li>إعدادات التنبيهات والإشعارات</li>
+                    </ul>
+
+                </div>
+            </section>
+
+            <!-- قسم إعدادات الحساب -->
+            <section id="accountSettings" class="docs-section">
+                <h2><i class="fas fa-user-cog"></i> إعدادات الحساب</h2>
+                <p>يمكنك تحديث معلومات حسابك الشخصي من خلال:</p>
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <h4>المعلومات الأساسية</h4>
+                            <ul>
+                                <li>الاسم الكامل</li>
+                                <li>البريد الإلكتروني</li>
+                                <li>رقم الهاتف</li>
+                                <li>صورة الملف الشخصي</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <h4>تغيير كلمة المرور</h4>
+                            <ul>
+                                <li>كلمة المرور الحالية</li>
+                                <li>كلمة المرور الجديدة</li>
+                                <li>تأكيد كلمة المرور الجديدة</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="alert alert-warning">
+                    <i class="fas fa-exclamation-triangle"></i> تأكد من استخدام كلمة مرور قوية ولا تشاركها مع أي شخص.
+                </div>
+            </section>
+
+            <!-- قسم إعدادات الدفع -->
+            <section id="paymentSettings" class="docs-section">
+                <h2><i class="fas fa-credit-card"></i> إعدادات الدفع</h2>
+                <p>يمكنك تخصيص إعدادات الدفع حسب احتياجاتك:</p>
+                <div class="features">
+                    <div class="feature-box">
+                        <div class="feature-icon bg-primary">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <h4>طرق الدفع المتاحة</h4>
+                        <p>تفعيل أو تعطيل طرق الدفع المختلفة (تحويل بنكي، بطاقات ائتمان ).</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-success">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                        <h4>أيام استحقاق الدفع</h4>
+                        <p>تحديد عدد الأيام المسموح بها قبل اعتبار الدفع متأخراً.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-warning">
+                            <i class="fas fa-university"></i>
+                        </div>
+                        <h4>معلومات الحساب البنكي</h4>
+                        <p>إضافة أو تعديل معلومات الحساب البنكي لإظهارها للمستأجرين.</p>
+                    </div>
+                    <div class="feature-box">
+                        <div class="feature-icon bg-info">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h4>تذكير الدفع التلقائي</h4>
+                        <p>تفعيل إرسال تذكيرات تلقائية للمستأجرين قبل موعد الدفع.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم إعدادات الأقفال الذكية -->
+            <section id="smartLocksSettings" class="docs-section">
+                <h2><i class="fas fa-lock-open"></i> إعدادات الأقفال الذكية</h2>
+                <p>إذا كنت تستخدم أقفالاً ذكية، يمكنك إدارتها من خلال:</p>
+                <div class="row">
+                    <div>
+                        <div class="feature-card">
+                            <h4>التفعيل والإعداد</h4>
+                            <ul>
+                                <li>تفعيل نظام الأقفال الذكية</li>
+                                <li>اختيار نوع الأقفال المستخدمة</li>
+                                <li>إعدادات الاتصال</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle"></i> تأكد من تحديث نظام الأقفال الذكية بانتظام للحصول على أحدث الميزات
+                    وتحسينات الأمان.
+                </div>
+            </section>
+
+            <!-- قسم الأسئلة الشائعة -->
+            <section id="faq" class="docs-section">
+                <h2><i class="fas fa-question-circle"></i> الأسئلة الشائعة</h2>
+
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="general">عام</button>
+                    <button class="tab-btn" data-tab="technical">فني</button>
+                    <button class="tab-btn" data-tab="payments">المدفوعات</button>
+                </div>
+
+                <div class="tab-content active" id="general-tab">
+                    <div class="feature-card">
+                        <h3>كيف يمكنني إعادة تعيين كلمة المرور؟</h3>
+                        <p>انقر على رابط "نسيت كلمة المرور" في صفحة تسجيل الدخول واتبع التعليمات التي ستصل إلى بريدك
+                            الإلكتروني.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>كيف أضيف مستخدمًا جديدًا للنظام؟</h3>
+                        <p>يجب أن يكون لديك صلاحية مدير النظام. انتقل إلى الإعدادات &gt; إدارة المستخدمين &gt; إضافة
+                            مستخدم جديد.</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="technical-tab">
+                    <div class="feature-card">
+                        <h3>ما هي متصفحات الإنترنت المدعومة؟</h3>
+                        <p>النظام يدعم أحدث إصدارات Chrome, Firefox, Edge, Safari.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>كيف يمكنني تصدير البيانات؟</h3>
+                        <p>انتقل إلى قسم التقارير واختر "تصدير البيانات" ثم حدد التنسيق المطلوب (Excel, PDF).</p>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="payments-tab">
+                    <div class="feature-card">
+                        <h3>كيف يمكنني إضافة طريقة دفع جديدة؟</h3>
+                        <p>انتقل إلى الإعدادات &gt; طرق الدفع &gt; إضافة طريقة جديدة.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>كيف أعرف أن الدفع تم بنجاح؟</h3>
+                        <p>سيظهر الدفع في سجل المدفوعات مع حالة "مدفوع" وسيتم إرسال إشعار بالبريد الإلكتروني.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- قسم استكشاف الأخطاء -->
+            <section id="troubleshooting" class="docs-section">
+                <h2><i class="fas fa-wrench"></i> استكشاف الأخطاء</h2>
+
+                <div class="alert alert-danger pulse">
+                    <i class="fas fa-exclamation-circle"></i> <strong>هام:</strong> إذا لم تحل المشكلة، يرجى الاتصال
+                    بدعم عقاري بلس على الرقم 0711111112 أو البريد الإلكتروني support@aqariplus.com
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <h4>لا يمكن تسجيل الدخول</h4>
+                            <ul>
+                                <li>تأكد من صحة اسم المستخدم وكلمة المرور</li>
+                                <li>تحقق من اتصال الإنترنت</li>
+                                <li>جرب مسح ذاكرة التخزين المؤقت للمتصفح</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <i class="fas fa-save"></i>
+                            <h4>لا يتم حفظ البيانات</h4>
+                            <ul>
+                                <li>تأكد من ملء جميع الحقول المطلوبة</li>
+                                <li>تحقق من اتصال الإنترنت</li>
+                                <li>جرب استخدام متصفح مختلف</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div>
+                        <div class="feature-card">
+                            <i class="fas fa-print"></i>
+                            <h4>مشاكل في الطباعة</h4>
+                            <ul>
+                                <li>تأكد من توصيل الطابعة</li>
+                                <li>جرب تصدير التقرير إلى PDF ثم طباعته</li>
+                                <li>تحقق من إعدادات الطباعة</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="row mt-3">
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <i class="fas fa-lock"></i>
+                            <h4>مشاكل في الأقفال الذكية</h4>
+                            <ul>
+                                <li>تأكد من اتصال القفل بالإنترنت</li>
+                                <li>تحقق من شحن بطارية القفل</li>
+                                <li>أعد تشغيل القفل</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="feature-card">
+                            <i class="fas fa-clock"></i>
+                            <h4>الفتح المؤقت لا يعمل</h4>
+                            <ul>
+                                <li>تأكد من ضبط المدة الزمنية بشكل صحيح</li>
+                                <li>تحقق من اتصال القفل بالإنترنت</li>
+                                <li>جرب إعادة تعيين القفل</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-3">
+                    <div>
+                        <div class="feature-card">
+                            <i class="fas fa-question-circle"></i>
+                            <h4>الإشعارات لا تصل للمستأجرين</h4>
+                            <ul>
+                                <li>تأكد من اتصال الإنترنت</li>
+                                <li>تحقق من صحة بيانات المستأجرين (البريد/الهاتف)</li>
+                                <li>تأكد من تفعيل نوع الإشعار في الإعدادات</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- روابط سريعة -->
+            <div class="docs-section">
+                <h3>روابط سريعة</h3>
+                <div class="row">
+                    <a href="#" class="btn btn-primary"><i class="fas fa-download"></i> تحميل الدليل PDF</a>
+                    <a href="#" class="btn btn-outline-primary"><i class="fas fa-headset"></i> الدعم الفني</a>
+                    <a href="#" class="btn btn-outline-primary"><i class="fas fa-video"></i> فيديوهات تعليمية</a>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- زر العودة للأعلى -->
+    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
